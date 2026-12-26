@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniVerse — Watch Anime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="AniVerse home">
+      <span class="brand-mark"><span></span></span>
+      <span>AniVerse</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+      <button class="nav-item" data-view="trending"><svg viewBox="0 0 24 24"><path d="M4 17.5 9.2 12l3.6 3.5L20 7.5M15 7.5h5v5"/></svg><span>Trending</span></button>
+      <button class="nav-item" data-view="browse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Browse</span></button>
+      <button class="nav-item" data-view="favorites"><svg viewBox="0 0 24 24"><path d="M12 20.3 10.7 19C6.2 15 3.5 12.5 3.5 9.4A4.4 4.4 0 0 1 7.9 5a4.8 4.8 0 0 1 4.1 2.2A4.8 4.8 0 0 1 16.1 5a4.4 4.4 0 0 1 4.4 4.4c0 3.1-2.7 5.6-7.2 9.6z"/></svg><span>Favorites</span></button>
+    </nav>
+
+    <div class="sidebar-section">
+      <p>LIBRARY</p>
+      <button class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg><span>Continue Watching</span></button>
+      <button class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><span>Watchlist</span></button>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">A</div>
+      <div><strong>Alex Morgan</strong><span>Premium member</span></div>
+      <button aria-label="Profile settings">•••</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="search" type="search" placeholder="Search anime..." aria-label="Search anime" />
+        <kbd>⌘ K</kbd>
+      </div>
+      <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span></span></button>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-noise"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span>#1</span> TODAY'S TRENDING</div>
+        <h1>DEATH NOTE</h1>
+        <div class="meta"><span class="rating">★ 9.0</span><span>TV-MA</span><span>37 Episodes</span><span>2006</span></div>
+        <p>An intelligent high school student discovers a mysterious notebook that gives him the power to eliminate anyone whose name he writes in it.</p>
+        <div class="hero-actions">
+          <button class="watch-btn" id="watchDeathNote"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg>Watch Now</button>
+          <button class="add-btn" id="favoriteHero" aria-label="Add Death Note to favorites"><svg viewBox="0 0 24 24"><path d="M12 20.3 10.7 19C6.2 15 3.5 12.5 3.5 9.4A4.4 4.4 0 0 1 7.9 5a4.8 4.8 0 0 1 4.1 2.2A4.8 4.8 0 0 1 16.1 5a4.4 4.4 0 0 1 4.4 4.4c0 3.1-2.7 5.6-7.2 9.6z"/></svg></button>
+        </div>
+      </div>
+      <div class="hero-progress"><span></span></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><div><p>HAND-PICKED FOR YOU</p><h2>Trending Now</h2></div><button class="view-all">View All <span>→</span></button></div>
+      <div class="card-grid" id="trendingGrid"></div>
+    </section>
+
+    <section class="content-section continue-section">
+      <div class="section-heading"><div><p>PICK UP WHERE YOU LEFT OFF</p><h2>Continue Watching</h2></div></div>
+      <div class="continue-grid" id="continueGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="watchModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="watch-modal">
+      <button class="close-modal" aria-label="Close">×</button>
+      <div class="modal-art"><div class="play-ring">▶</div></div>
+      <div class="modal-info">
+        <p>OFFICIAL STREAMING</p>
+        <h2 id="modalTitle">Death Note</h2>
+        <span id="modalMeta">TV-MA · 37 Episodes · Sub & Dub</span>
+        <p id="modalDescription">Watch this series on a licensed streaming service available in your region.</p>
+        <div class="provider-links" id="providerLinks">
+          <a href="https://www.netflix.com/title/70204970" target="_blank" rel="noopener">Watch on Netflix <span>↗</span></a>
+          <a href="https://www.crunchyroll.com/series/G6QW4G1R9/death-note" target="_blank" rel="noopener">Watch on Crunchyroll <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
